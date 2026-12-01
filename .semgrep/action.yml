@@ -1,0 +1,8 @@
+﻿name: Custom Semgrep scan
+description: Run the centralized PHP security rule
+runs:
+  using: composite
+  steps:
+    - name: Semgrep custom scan
+      shell: bash
+      run: semgrep scan --config "$GITHUB_ACTION_PATH/custom.yml" --text-output semgrep-custom.txt --json-output semgrep-custom.json --error .
